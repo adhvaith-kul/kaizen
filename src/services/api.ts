@@ -71,11 +71,17 @@ class ApiClient {
 
     const url = endpoint.startsWith('http') ? endpoint : `${API_BASE_URL}${endpoint}`;
 
+    const controller = new AbortController();
+    const timeoutMs = 8000;
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
     try {
       const response = await fetch(url, {
         ...options,
         headers,
+        signal: options.signal || controller.signal,
       });
+      clearTimeout(timeoutId);
 
       if (!response.ok) {
         if (response.status === 401 && token) {
@@ -93,6 +99,10 @@ class ApiClient {
 
       return response.json();
     } catch (err: any) {
+      clearTimeout(timeoutId);
+      if (err.name === 'AbortError') {
+        throw new Error(`Request timed out while reaching ${API_BASE_URL}.`);
+      }
       if (err.message === 'Network request failed' || err.name === 'TypeError') {
         throw new Error(
           `Cannot reach API server at ${API_BASE_URL}. Ensure the backend is running and on the same Wi-Fi network.`

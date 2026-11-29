@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kaizen-pwa-v1';
+const CACHE_NAME = 'kaizen-pwa-v2';
 const ASSETS_TO_CACHE = [
   '/',
   '/manifest.json',
@@ -29,29 +29,39 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests and skip API or external cross-origin calls
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (url.pathname.startsWith('/api/') || url.origin !== self.location.origin) return;
 
+  // Skip API calls, external origins, chrome extensions, hot reload, and development bundles
+  if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname.endsWith('.bundle') ||
+    url.pathname.includes('.bundle?') ||
+    url.pathname.includes('hot=') ||
+    url.pathname.includes('message=') ||
+    url.origin !== self.location.origin
+  ) {
+    return;
+  }
+
+  // Network-first with cache fallback
   event.respondWith(
     fetch(event.request)
       .then((response) => {
         if (response && response.status === 200 && response.type === 'basic') {
           const responseToCache = response.clone();
           caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
+            cache.put(event.request, responseToCache).catch(() => {});
+          }).catch(() => {});
         }
         return response;
       })
-      .catch(() => {
-        return caches.match(event.request).then((cachedResponse) => {
-          if (cachedResponse) return cachedResponse;
-          if (event.request.headers.get('accept')?.includes('text/html')) {
-            return caches.match('/');
-          }
-        });
+      .catch(async () => {
+        const cached = await caches.match(event.request);
+        if (cached) return cached;
+        if (event.request.headers.get('accept')?.includes('text/html')) {
+          return caches.match('/');
+        }
       })
   );
 });

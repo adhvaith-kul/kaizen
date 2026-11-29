@@ -453,9 +453,19 @@ export default function AppNavigator() {
           backgroundColor: colors.background,
           justifyContent: 'center',
           alignItems: 'center',
+          gap: 16,
         }}>
         <StatusBar barStyle="light-content" />
-        <ActivityIndicator size="large" color={colors.primary} />
+        <Text
+          style={{
+            color: colors.textPrimary,
+            fontSize: 22,
+            fontWeight: '700',
+            letterSpacing: 4,
+          }}>
+          KAIZEN
+        </Text>
+        <ActivityIndicator size="large" color={colors.primary} style={{ width: 36, height: 36 }} />
       </View>
     );
   }

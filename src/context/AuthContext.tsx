@@ -67,7 +67,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         const token = await api.getToken();
         if (token) {
           try {
-            const currentUser = await backend.getMe();
+            // Strict timeout to guarantee startup never blocks or hangs
+            const currentUser = await Promise.race([
+              backend.getMe(),
+              new Promise<never>((_, reject) =>
+                setTimeout(() => reject(new Error('Auth startup timeout')), 3500)
+              ),
+            ]);
             if (currentUser && currentUser.id) {
               setUser(currentUser);
               await AsyncStorage.setItem(STORAGE_KEYS.CURRENT_USER_ID, currentUser.id);
