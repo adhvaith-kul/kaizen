@@ -24,10 +24,19 @@
       ]
     },
     "web": {
+      "bundler": "metro",
       "favicon": "./assets/favicon.png",
       "icon": "./assets/icon.png",
+      "name": "Kaizen",
+      "shortName": "Kaizen",
+      "backgroundColor": "#211613",
+      "themeColor": "#211613",
+      "display": "standalone",
+      "orientation": "portrait",
+      "startUrl": "/",
+      "scope": "/",
       "config": {
-        "description": "Kaizen - Build better habits",
+        "description": "Kaizen - Discipline & Habit Mastery",
         "themeColor": "#211613"
       }
     },

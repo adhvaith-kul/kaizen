@@ -36,9 +36,19 @@ class Backend {
   async getMe(): Promise<User | null> {
     try {
       const res = await api.get('/api/auth/me');
-      return res.user || null;
-    } catch {
-      return null;
+      if (!res) return null;
+      return res.user || (res.id ? res : null);
+    } catch (err: any) {
+      if (
+        err.message &&
+        (err.message.includes('401') ||
+          err.message.includes('Unauthorized') ||
+          err.message.includes('token') ||
+          err.message.includes('User not found'))
+      ) {
+        return null;
+      }
+      throw err;
     }
   }
 

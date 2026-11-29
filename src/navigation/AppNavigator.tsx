@@ -11,7 +11,7 @@ import { useAuth } from '../context/AuthContext';
 import { useGlobalAlert } from '../context/AlertContext';
 import * as Linking from 'expo-linking';
 import { backend } from '../services/backend';
-import { StatusBar, Text, View, StyleSheet, TouchableOpacity, Platform, Image } from 'react-native';
+import { StatusBar, Text, View, StyleSheet, TouchableOpacity, Platform, Image, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import GlassView from '../components/GlassView';
@@ -443,7 +443,22 @@ function DeepLinkHandler() {
 }
 
 export default function AppNavigator() {
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: colors.background,
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
+        <StatusBar barStyle="light-content" />
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    );
+  }
 
   return (
     <>

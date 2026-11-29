@@ -1,21 +1,31 @@
 {
-  "name": "Kaizen",
+  "name": "Kaizen - Discipline & Habit Mastery",
   "short_name": "Kaizen",
-  "description": "Lock in. Level up.",
+  "description": "Daily accountability and shared discipline.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0E0E11",
-  "theme_color": "#0E0E11",
+  "orientation": "portrait",
+  "background_color": "#211613",
+  "theme_color": "#211613",
   "icons": [
     {
       "src": "/icon.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/icon.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
